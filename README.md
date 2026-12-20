@@ -1,198 +1,73 @@
-# 🍔 Flutter Lanchonete Calculator
+<div align="center">
 
-A Flutter application developed to practice forms, validation, state management, calculations, and navigation between screens.
+# Flutter Snack Bar Calculator
 
-The app simulates common calculations for a snack bar, allowing users to calculate an order total, customer change, and discounts.
+**Order totals, change and discounts for a snack bar counter.**
 
-## ✨ Features
+<img src="https://img.shields.io/badge/Flutter-011356?style=flat-square&logo=flutter&logoColor=16E6FF" alt="Flutter">
+<img src="https://img.shields.io/badge/Dart-011356?style=flat-square&logo=dart&logoColor=16E6FF" alt="Dart">
+<img src="https://img.shields.io/badge/Material_Design-011356?style=flat-square&logo=materialdesign&logoColor=16E6FF" alt="Material Design">
 
-- Calculate the total value of an order
-- Add delivery fees to an order
-- Calculate customer change
-- Detect insufficient payment
-- Calculate percentage discounts
-- Display monetary values formatted in Brazilian Real (BRL)
-- Form validation
-- Navigation between multiple screens
-- Responsive interface using Material Design
+<br><br>
 
-## 📱 Screenshots
+<img src="./screenshots/order-total.png" width="100%" alt="Order total: 2 items at R$ 10.00 plus delivery">
+<img src="./screenshots/change.png" width="49%" alt="Change calculator">
+<img src="./screenshots/discount.png" width="49%" alt="Discount calculator">
 
-### Home
+</div>
 
-![Home Screen](screenshots/home.png)
+## About
 
-### Order Total
+I built this app in the mobile development classes of my Systems Analysis and Development degree at USCS. *Lanchonete* is Portuguese for snack bar.
 
-![Order Total Calculator](screenshots/order-total.png)
+It has three calculators, each on its own screen, and keeps the result data in model classes apart from the interface.
 
-### Change Calculator
+## Features
 
-![Change Calculator](screenshots/change.png)
+| Calculator | What it returns |
+| --- | --- |
+| Order total | Quantity × unit price, plus the delivery fee |
+| Change | Amount paid − order total, or how much is still missing |
+| Discount | The discount and the final price, from 0% to 100% |
 
-### Discount Calculator
+- Validation on every field.
+- Values formatted in Brazilian reais with the `intl` package.
 
-![Discount Calculator](screenshots/discount.png)
+**Example:** 2 items at R$ 10.00 with a R$ 5.00 delivery fee give a subtotal of R$ 20.00 and a total of R$ 25.00.
 
-## 🧮 Calculations
-
-### Order Total
-
-The application calculates the subtotal based on the quantity of items and their unit price:
-
-```text
-Subtotal = Quantity × Unit Price
-
-Total = Subtotal + Delivery Fee
-```
-
-### Change
-
-The change is calculated using:
-
-```text
-Change = Amount Paid - Purchase Total
-```
-
-If the amount paid is lower than the purchase total, the application displays how much is still missing instead of showing a negative value.
-
-### Discount
-
-The discount is calculated using:
-
-```text
-Discount = Purchase Value × (Percentage / 100)
-
-Final Value = Purchase Value - Discount
-```
-
-## 🛠️ Technologies
-
-- Flutter
-- Dart
-- Material Design
-- intl package
-
-The `intl` package is used to format monetary values in Brazilian Real (`R$`).
-
-## 🧠 Concepts Practiced
-
-This project explores several Flutter concepts:
-
-- `StatelessWidget`
-- `StatefulWidget`
-- `setState()`
-- `TextEditingController`
-- `Form`
-- `GlobalKey<FormState>`
-- `TextFormField`
-- Form validation
-- `Navigator.push`
-- `MaterialPageRoute`
-- Multiple screens
-- Models separated from UI logic
-- Currency formatting
-- Widget lifecycle and `dispose()`
-
-The project follows a structure where calculation models are separated from the screens responsible for interface and business logic.
-
-## 📂 Project Structure
+## Project structure
 
 ```text
 lib/
-├── main.dart
-│
+├── main.dart                      App entry point and theme
 ├── models/
-│   ├── resultado_pedido.dart
-│   ├── resultado_troco.dart
-│   └── resultado_desconto.dart
-│
+│   ├── resultado_pedido.dart      Order result
+│   ├── resultado_troco.dart       Change result
+│   └── resultado_desconto.dart    Discount result
 └── screens/
-    ├── home_screen.dart
-    ├── pedido_screen.dart
-    ├── troco_screen.dart
-    └── desconto_screen.dart
+    ├── home_screen.dart           Calculator selection
+    ├── pedido_screen.dart         Order total
+    ├── troco_screen.dart          Change
+    └── desconto_screen.dart       Discount
 ```
 
-### Models
+## Getting started
 
-The model classes store the input and output values of each calculation.
-
-### Screens
-
-Each calculator has its own screen containing:
-
-- Input fields
-- Validation
-- Calculation logic
-- Result display
-
-Navigation between screens is handled using `Navigator.push` and `MaterialPageRoute`.
-
-## 🚀 Getting Started
-
-### Requirements
-
-Make sure you have Flutter installed and configured.
-
-Check your installation:
-
-```bash
-flutter doctor
-```
-
-### Clone the repository
+You need [Flutter](https://docs.flutter.dev/get-started/install) installed. Run `flutter doctor` to check your setup.
 
 ```bash
 git clone https://github.com/mateusprogrid/flutter-lanchonete-calculator.git
-```
-
-Enter the project directory:
-
-```bash
 cd flutter-lanchonete-calculator
-```
-
-Install the dependencies:
-
-```bash
 flutter pub get
-```
-
-Run the application:
-
-```bash
 flutter run
 ```
 
-## ✅ Example
+The interface is in Portuguese.
 
-For an order with:
+---
 
-```text
-Quantity: 2
-Unit price: R$ 10.00
-Delivery fee: R$ 5.00
-```
+<div align="center">
 
-The result is:
+Built by **Mateus Melo** · [Portfolio](https://hub.mateusmelo.workers.dev/) · [LinkedIn](https://www.linkedin.com/in/mateus-melo-746818364/) · [GitHub](https://github.com/mateusprogrid)
 
-```text
-Subtotal: R$ 20.00
-Delivery fee: R$ 5.00
-Total: R$ 25.00
-```
-
-This is also the validation example suggested in the original exercise.
-
-## 🎯 Purpose
-
-This project was created for educational purposes to reinforce Flutter fundamentals, including UI construction, forms, state management, input validation, calculations, models, and navigation between screens.
-
-## 👨‍💻 Author
-
-**Mateus Melo**
-
-Software Developer & Tech Builder
-
-[GitHub](https://github.com/mateusprogrid)
+</div>
